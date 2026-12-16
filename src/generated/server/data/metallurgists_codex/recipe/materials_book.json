@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "#metallurgists_codex:tool_parts"
+  ],
+  "result": {
+    "count": 1,
+    "id": "metallurgists_codex:materials_book"
+  }
+}

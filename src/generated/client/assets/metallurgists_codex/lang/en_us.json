@@ -1,0 +1,15 @@
+{
+  "gui.metallurgists_codex.count": "%s/%s",
+  "gui.metallurgists_codex.empty": "No materials loaded.",
+  "gui.metallurgists_codex.made_from": "Made from:",
+  "gui.metallurgists_codex.no_match": "No materials match your search.",
+  "gui.metallurgists_codex.no_parts": "This material has no tool part stats.",
+  "gui.metallurgists_codex.none": "Nothing",
+  "gui.metallurgists_codex.part.binding": "Binding",
+  "gui.metallurgists_codex.part.handle": "Handle",
+  "gui.metallurgists_codex.part.head": "Head",
+  "gui.metallurgists_codex.search": "Search name, id or trait...",
+  "gui.metallurgists_codex.title": "Materials",
+  "gui.metallurgists_codex.traits": "Traits:",
+  "item.metallurgists_codex.materials_book": "Metallurgist's Codex"
+}

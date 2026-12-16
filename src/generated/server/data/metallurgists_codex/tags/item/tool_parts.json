@@ -1,0 +1,20 @@
+{
+  "values": [
+    "hephaestus_tools:pick_head",
+    "hephaestus_tools:hammer_head",
+    "hephaestus_tools:small_axe_head",
+    "hephaestus_tools:adze_head",
+    "hephaestus_tools:large_plate",
+    "hephaestus_tools:broad_axe_head",
+    "hephaestus_tools:small_blade",
+    "hephaestus_tools:large_blade",
+    "hephaestus_tools:tool_handle",
+    "hephaestus_tools:tough_handle",
+    "hephaestus_tools:tool_binding",
+    "hephaestus_tools:tough_binding",
+    "hephaestus_tools:mace_head",
+    "hephaestus_tools:spear_head",
+    "hephaestus_tools:bow_limb",
+    "hephaestus_tools:bowstring"
+  ]
+}
