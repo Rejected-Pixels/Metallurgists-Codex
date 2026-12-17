@@ -57,10 +57,10 @@ neoForge {
 }
 
 repositories {
-    // Hephaestus Tools and Titam Lib: run `gradlew publishToMavenLocal` in their checkouts first.
-    mavenLocal {
+    maven {
+        url = "https://cursemaven.com"
         content {
-            includeGroup "com.titammods"
+            includeGroup "curse.maven"
         }
     }
     maven {
@@ -83,8 +83,8 @@ configurations {
 }
 
 dependencies {
-    implementation "com.titammods:hephaestus_tools:${hephaestus_tools_version}"
-    implementation "com.titammods:titamlib:${titamlib_version}"
+    implementation "curse.maven:hephaestus-tools-1725286:${hephaestus_tools_curse_file}"
+    implementation "curse.maven:titam-library-1862541:${titamlib_curse_file}"
 
     // Needed at runtime by Hephaestus Tools on the client.
     localRuntime("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
