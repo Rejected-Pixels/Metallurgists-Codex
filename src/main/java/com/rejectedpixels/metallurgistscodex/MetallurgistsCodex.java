@@ -26,7 +26,6 @@ public class MetallurgistsCodex {
                     .setId(ResourceKey.create(Registries.ITEM, key))
                     .stacksTo(1)));
 
-    /** Hephaestus Tools' own creative tab. */
     private static final ResourceKey<CreativeModeTab> HEPHAESTUS_TAB = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("hephaestus_tools", "tools"));
 

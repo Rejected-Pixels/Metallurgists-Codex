@@ -33,10 +33,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * A searchable list of every material Hephaestus Tools has loaded (synced from the server),
- * with per-part stats and traits for the selected one.
- */
 public class MaterialsBookScreen extends Screen {
 
     private static final int ROW_H = 18;
@@ -68,7 +64,6 @@ public class MaterialsBookScreen extends Screen {
     private int listScroll;
     private int detailScroll;
 
-    // Layout, computed in init()
     private int left, top, panelW, panelH;
     private int listX, listY, listH;
     private int detailX, detailY, detailW, detailH;
@@ -165,7 +160,6 @@ public class MaterialsBookScreen extends Screen {
         return material.headStats() != null && !material.headStats().equals(MaterialStats.EMPTY);
     }
 
-    /** Same rule Hephaestus Tools uses for its creative tab: a part slot is usable if the head is, or the slot has its own stats. */
     private static boolean usableFor(Material material, int slot) {
         if (hasHead(material)) return true;
         MaterialStats own = material.getStatsForSlot(slot);
@@ -235,8 +229,6 @@ public class MaterialsBookScreen extends Screen {
     private static int clamp(int v, int min, int max) {
         return Math.max(min, Math.min(max, v));
     }
-
-    // ------------------------------------------------------------------ detail text
 
     private void rebuildDetail() {
         detailLines.clear();
