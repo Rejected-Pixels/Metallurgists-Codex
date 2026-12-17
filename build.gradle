@@ -63,18 +63,6 @@ repositories {
             includeGroup "curse.maven"
         }
     }
-    maven {
-        name = "Jared's maven"
-        url = "https://maven.blamejared.com/"
-    }
-    maven {
-        name = "RedlanceMinecraft"
-        url = "https://repo.redlance.org/public"
-        content {
-            includeGroupByRegex "com\\.zigythebird(\\..*)?"
-            includeGroupByRegex "org\\.redlance(\\..*)?"
-        }
-    }
     mavenCentral()
 }
 
@@ -86,16 +74,9 @@ dependencies {
     implementation "curse.maven:hephaestus-tools-1725286:${hephaestus_tools_curse_file}"
     implementation "curse.maven:titam-library-1862541:${titamlib_curse_file}"
 
-    // Needed at runtime by Hephaestus Tools on the client.
-    localRuntime("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
-        exclude group: "com.google.code.gson", module: "gson"
-        exclude group: "io.netty"
-        exclude group: "org.slf4j"
-        exclude group: "it.unimi.dsi"
-        exclude group: "org.joml"
-        exclude group: "org.jetbrains", module: "annotations"
-    }
-    localRuntime "mezz.jei:jei-26.1.2-neoforge:${jei_version}"
+    // Dev client only: Hephaestus Tools needs Player Animation Library; JEI is handy for testing.
+    localRuntime "curse.maven:player-animation-library-1283899:${pal_curse_file}"
+    localRuntime "curse.maven:jei-238222:${jei_curse_file}"
 }
 
 tasks.withType(ProcessResources).configureEach {
