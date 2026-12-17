@@ -18,9 +18,8 @@ public class ModItemModelProvider extends JsonProvider {
         generated(MetallurgistsCodex.MATERIALS_BOOK.getId().getPath());
     }
 
-    /** A flat item: models/item/{name}.json using textures/item/{name}.png, plus its items/{name}.json definition. */
     private void generated(String name) {
-        assets("models/item", name, DataJson.model("minecraft:item/generated", Map.of("layer0", ref("item/" + name))));
+        assets("models/item", name, DataJson.model("item/generated", Map.of("layer0", ref("item/" + name))));
         assets("items", name, DataJson.clientModel(ref("item/" + name)));
     }
 }
