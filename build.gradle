@@ -4,7 +4,24 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
 
-version = mod_version
+// Versions come from git tags (v1.2.3), created by the release workflow when a feat/fix lands on main.
+// CI passes -Prelease_version; local builds use `git describe` (1.2.3, or 1.2.3-4-gabc1234 with unreleased commits).
+version = findProperty('release_version') ?: gitVersion()
+
+String gitVersion() {
+    try {
+        def describe = providers.exec {
+            commandLine 'git', 'describe', '--tags', '--match', 'v*', '--dirty'
+            ignoreExitValue = true
+        }
+        if (describe.result.get().exitValue == 0) {
+            return describe.standardOutput.asText.get().trim().replaceFirst(/^v/, '')
+        }
+    } catch (Exception ignored) {
+        // No git available
+    }
+    return '0.0.0-dev'
+}
 group = mod_group_id
 
 base {
@@ -86,7 +103,7 @@ tasks.withType(ProcessResources).configureEach {
             neoforge_version        : neoforge_version,
             mod_id                  : mod_id,
             mod_name                : mod_name,
-            mod_version             : mod_version,
+            mod_version             : project.version.toString(),
             hephaestus_tools_version: hephaestus_tools_version,
             titamlib_version        : titamlib_version
     ]

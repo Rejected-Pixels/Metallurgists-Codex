@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One release at a time, so back-to-back merges get consecutive versions.
+# If a queued run gets replaced by a newer one, the newer run still includes its commits.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and tags, for the version
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Work out next version
+        id: next
+        run: bash .github/scripts/next-version.sh release-notes.md >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          if [[ -n "$VERSION" ]]; then
+            ./gradlew build -Prelease_version="$VERSION"
+          else
+            ./gradlew build
+          fi
+
+      - name: Upload build
+        if: steps.next.outputs.version == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: metallurgists-codex-${{ github.sha }}
+          path: build/libs/*.jar
+
+      - name: Tag release
+        if: steps.next.outputs.version != ''
+        env:
+          TAG: v${{ steps.next.outputs.version }}
+        run: |
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "$TAG"
+
+      - name: Publish GitHub release
+        if: steps.next.outputs.version != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.next.outputs.version }}
+          name: Metallurgist's Codex ${{ steps.next.outputs.version }}
+          body_path: release-notes.md
+          files: build/libs/metallurgists_codex-*.jar
