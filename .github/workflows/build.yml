@@ -1,0 +1,51 @@
+name: Build
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Check PR title
+    runs-on: ubuntu-latest
+    steps:
+      # The PR title becomes the squash commit on main, which decides the next release.
+      - name: Check conventional commit title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$TITLE" =~ ^(feat|fix|refactor|chore)(\([^\)]+\))?\!?:\ .+ ]]; then
+            echo "Title OK: $TITLE"
+          else
+            echo "::error::PR title must look like 'feat: add x', 'fix: stop y' (or refactor:/chore:). Got: $TITLE"
+            exit 1
+          fi
+
+  build:
+    name: Build
+    # Renaming the PR doesn't change the code, so skip the rebuild for title edits.
+    if: github.event.action != 'edited'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags are needed for the version
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metallurgists-codex-pr-${{ github.event.pull_request.number }}
+          path: build/libs/*.jar
